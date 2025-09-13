@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频去水印下载器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 密码验证界面 -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h2>请输入访问密码</h2>
+            <input type="password" id="passwordInput" placeholder="请输入密码">
+            <button id="submitPassword">确认</button>
+            <div id="passwordError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- 主界面 -->
+    <div id="mainContent" class="hidden">
+        <header>
+            <h1>视频去水印下载器</h1>
+        </header>
+
+        <main class="container">
+            <!-- 输入区域 -->
+            <div class="input-section">
+                <h3>粘贴分享链接</h3>
+                <textarea id="shareLink" placeholder="请粘贴分享链接，例如：
+4.89 03/24 cNJ:/ K@W.md 随意"搭讪"韩国美女，印度富人区的三哥能有多自信？ # 外国人 # 歪果仁真会玩 # 印度 # 旅行 # 看世界  https://v.douyin.com/ZOqdo9qsYuY/ 复制此链接，打开Dou音搜索，直接观看视频！"></textarea>
+                <button id="parseBtn" class="parse-btn">开始解析</button>
+                <div id="parseError" class="error-message"></div>
+            </div>
+
+            <!-- 加载状态 -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>正在解析中，请稍候...</p>
+            </div>
+
+            <!-- 结果展示区域 -->
+            <div id="resultSection" class="result-section hidden">
+                <h3>解析结果</h3>
+                
+                <!-- 视频信息 -->
+                <div class="video-info">
+                    <h4 id="videoTitle">视频标题</h4>
+                    
+                    <!-- 封面预览 -->
+                    <div class="cover-preview">
+                        <img id="coverImage" src="" alt="视频封面">
+                    </div>
+                    
+                    <!-- 下载区域 -->
+                    <div class="download-section">
+                        <div class="download-item">
+                            <span class="download-label">视频下载：</span>
+                            <button id="downloadVideo" class="download-btn">
+                                <span class="download-icon">📹</span>
+                                下载视频
+                            </button>
+                        </div>
+                        
+                        <div class="download-item">
+                            <span class="download-label">封面下载：</span>
+                            <button id="downloadCover" class="download-btn">
+                                <span class="download-icon">🖼️</span>
+                                下载封面
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 下载提示 -->
+    <div id="downloadToast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
